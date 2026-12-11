@@ -1,0 +1,93 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "BFinc": "∞",
+      "coef": "facGenderm",
+      "lowerCri": 0.25323118739613487,
+      "mean": 0.6094427178591075,
+      "postIncP": 1,
+      "priorIncP": 1,
+      "sd": "",
+      "upperCri": 0.6388747119910563
+    },
+    {
+      "BFinc": "∞",
+      "coef": "facExperimexperimental",
+      "lowerCri": -0.22208070990035308,
+      "mean": 0.039965790569166534,
+      "postIncP": 1,
+      "priorIncP": 1,
+      "sd": "",
+      "upperCri": 0.27169775623302767
+    },
+    {
+      "BFinc": 0,
+      "coef": "(Intercept)",
+      "lowerCri": 0,
+      "mean": 0,
+      "postIncP": 0,
+      "priorIncP": 1,
+      "sd": "",
+      "upperCri": 0
+    }
+  ],
+  "footnotes": [],
+  "name": "bstsMainContainer_bstsCoefficientSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coef",
+        "title": "Coefficients",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "priorIncP",
+        "title": "P(incl)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postIncP",
+        "title": "P(incl|data)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "BFinc",
+        "title": "BF<sub>inclusion<\/sub>",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCri",
+        "overTitle": "95% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCri",
+        "overTitle": "95% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Posterior Summary of Coefficients"
+}

@@ -65,10 +65,8 @@ test_that("Model Summary table results match (local level)", {
   for (i in 1:6){
     options$time <- dateTimeVarNames[i]
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
-    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(-0.0432055353493266, 1.09380783381569, 0.520147149047757, 1.08103597020621
-                                   ))
+    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+    jaspTools::expect_snapshot_table(table, paste0("windows-local-level-summary-", tolower(dateTimeVarNames[i])))
   }
 
 })
@@ -104,10 +102,8 @@ test_that("Model Summary table results match (semi-local linear trend)", {
   for (i in 1:6){
     options$time <- dateTimeVarNames[i]
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
-    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(-0.0432055353493266, 1.09380783381569, 0.520147149047757, 1.08103597020621
-                                   ))
+    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+    jaspTools::expect_snapshot_table(table, paste0("windows-semi-local-linear-trend-summary-", tolower(dateTimeVarNames[i])))
   }
 
 })
@@ -131,10 +127,8 @@ test_that("Model Summary table results match (seasonal)", {
   for (i in 1:6){
     options$time <- dateTimeVarNames[i]
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
-    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(-0.0394752039178554, 1.12753310072425, 0.490267461631722, 1.07910143584074
-                                   ))
+    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+    jaspTools::expect_snapshot_table(table, paste0("windows-seasonal-summary-", tolower(dateTimeVarNames[i])))
   }
 
 })
@@ -159,10 +153,8 @@ test_that("Model Summary table results match (local level - covariates)", {
     options$time <- dateTimeVarNames[i]
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
 
-    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0.0446411563379834, 1.07342874539745, 0.538811093349419, 1.03451899091434
-                                   ))
+    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+    jaspTools::expect_snapshot_table(table, paste0("windows-local-level-covariates-summary-", tolower(dateTimeVarNames[i])))
   }
 
 })
@@ -172,12 +164,8 @@ test_that("Posterior Summary of Coefficients table results match (local level - 
   for (i in 1:6){
     options$time <- dateTimeVarNames[i]
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
-    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsCoefficientSummaryTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("<unicode><unicode><unicode>", "contcor1", 0.0710805371191776,
-                                        0.314637544172676, 1, 1, "", 0.375148071900377, "<unicode><unicode><unicode>",
-                                        "contcor2", -0.287511723102937, -0.11088682615349, 1, 1, "",
-                                        0.0421351582659255, 0, "(Intercept)", 0, 0, 0, 1, "", 0))
+    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsCoefficientSummaryTable"]]
+    jaspTools::expect_snapshot_table(table, paste0("windows-local-level-covariates-coefficients-", tolower(dateTimeVarNames[i])))
 
   }
 
@@ -203,10 +191,8 @@ test_that("Model Summary table results match (local level - fixedFactors)", {
     options$time <- dateTimeVarNames[i]
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
 
-    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0.0579395417976514, 1.06599469439761, 0.546337972019031, 1.02729362023781
-                                   ))
+    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+    jaspTools::expect_snapshot_table(table, paste0("windows-local-level-fixed-factors-summary-", tolower(dateTimeVarNames[i])))
   }
 
 })
@@ -216,13 +202,8 @@ test_that("Posterior Summary of Coefficients table results match (local level - 
   for (i in 1:6){
     options$time <- dateTimeVarNames[i]
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
-    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsCoefficientSummaryTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("<unicode><unicode><unicode>", "facGenderm", 0.253231187396135,
-                                        0.609442717859108, 1, 1, "", 0.638874711991056, "<unicode><unicode><unicode>",
-                                        "facExperimexperimental", -0.222080709900353, 0.0399657905691665,
-                                        1, 1, "", 0.271697756233028, 0, "(Intercept)", 0, 0, 0, 1, "",
-                                        0))
+    table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsCoefficientSummaryTable"]]
+    jaspTools::expect_snapshot_table(table, paste0("windows-local-level-fixed-factors-coefficients-", tolower(dateTimeVarNames[i])))
 
   }
 
