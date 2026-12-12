@@ -6,17 +6,33 @@ if (oldLocale != "en_US.UTF-8") {
   on.exit(Sys.setlocale("LC_TIME", oldLocale))
 }
 
-os <- Sys.info()[['sysname']]
+# The two archived draw streams depend on the native Boom build. Some
+# Windows builds reproduce the Linux draws. Identify the stream once from
+# a direct bsts control fit, independently of every JASP result under test.
+windowsDraws <- local({
+  y <- read.csv(testthat::test_path("bstsTest.csv"))$contNormal
+  state <- bsts::AddLocalLevel(list(), y)
+  fit <- withr::with_seed(1, bsts::bsts(y, state.specification = state, niter = 10L, seed = 1L, ping = 0L))
+  residualSD <- summary(fit)$residual.sd
+  if (abs(residualSD - 1.081035970206212) < 1e-10) {
+    TRUE
+  } else if (abs(residualSD - 1.0980234443827273) < 1e-10) {
+    FALSE
+  } else {
+    stop("Unknown bsts control fit. Review the native sampler before updating the references.")
+  }
+})
 
 
 dateTimeVarNames <- c("dateYear", "dateWeek", "dateDay", "timeHour", "timeMinute", "timeSecond")
-#### tests on windows ####
+#### Original Windows draw stream ####
 
 
 test_that("Model Summary table results match (AR - manual)", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
   options <- jaspTools::analysisOptions("bayesianStateSpace")
   options$dependent <- "contNormal"
+  options$localLevelComponent <- FALSE
   options$autoregressiveComponent <- TRUE
   options$samples <- 10
 
@@ -33,9 +49,10 @@ test_that("Model Summary table results match (AR - manual)", {
 })
 
 test_that("Model Summary table results match (AR - automatic)", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
   options <- jaspTools::analysisOptions("bayesianStateSpace")
   options$dependent <- "contNormal"
+  options$localLevelComponent <- FALSE
   options$autoregressiveComponent <- TRUE
   options$lagSelectionMethod <- "auto"
   options$maxLags <- 4
@@ -55,7 +72,7 @@ test_that("Model Summary table results match (AR - automatic)", {
 
 
 test_that("Model Summary table results match (local level)", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
   options <- jaspTools::analysisOptions("bayesianStateSpace")
   options$dependent <- "contNormal"
   options$localLevelComponent <- TRUE
@@ -73,9 +90,10 @@ test_that("Model Summary table results match (local level)", {
 
 
 test_that("Model Summary table results match (local linear trend)", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
   options <- jaspTools::analysisOptions("bayesianStateSpace")
   options$dependent <- "contNormal"
+  options$localLevelComponent <- FALSE
   options$localLinearTrendComponent <- TRUE
   options$samples <- 10
 
@@ -92,10 +110,11 @@ test_that("Model Summary table results match (local linear trend)", {
 })
 
 test_that("Model Summary table results match (semi-local linear trend)", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
   options <- jaspTools::analysisOptions("bayesianStateSpace")
   options$dependent <- "contNormal"
-  options$localLevelComponent <- TRUE
+  options$localLevelComponent <- FALSE
+  options$semiLocalLinearTrendComponent <- TRUE
   options$samples <- 10
 
   set.seed(1)
@@ -109,7 +128,7 @@ test_that("Model Summary table results match (semi-local linear trend)", {
 })
 
 test_that("Model Summary table results match (seasonal)", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
   options <- jaspTools::analysisOptions("bayesianStateSpace")
   options$dependent <- "contNormal"
   options$localLevelComponent <- TRUE
@@ -147,7 +166,7 @@ set.seed(1)
 
 
 test_that("Model Summary table results match (local level - covariates)", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
 
   for (i in 1:6){
     options$time <- dateTimeVarNames[i]
@@ -160,7 +179,7 @@ test_that("Model Summary table results match (local level - covariates)", {
 })
 
 test_that("Posterior Summary of Coefficients table results match (local level - covariates)", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
   for (i in 1:6){
     options$time <- dateTimeVarNames[i]
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
@@ -186,7 +205,7 @@ set.seed(1)
 
 
 test_that("Model Summary table results match (local level - fixedFactors)", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
   for (i in 1:6){
     options$time <- dateTimeVarNames[i]
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
@@ -198,7 +217,7 @@ test_that("Model Summary table results match (local level - fixedFactors)", {
 })
 
 test_that("Posterior Summary of Coefficients table results match (local level - fixedFactors)", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
   for (i in 1:6){
     options$time <- dateTimeVarNames[i]
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
@@ -221,7 +240,7 @@ for (i in 1:6){
   results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
 
   test_that("State plots matches", {
-    skip_on_os(c("mac","linux"))
+    skip_if(!windowsDraws, "Alternate native bsts draw stream")
     plotName <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsStatePlots"]][["collection"]][["bstsMainContainer_bstsStatePlots_bstsComponentStatePlot"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
     jaspTools::expect_equal_plots(testPlot, paste0("component-states-",i))
@@ -231,7 +250,7 @@ for (i in 1:6){
     jaspTools::expect_equal_plots(testPlot, paste0("aggregated-state-",i))
   })
   test_that("Residual Plots match", {
-    skip_on_os(c("mac","linux"))
+    skip_if(!windowsDraws, "Alternate native bsts draw stream")
     plotName <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsErrorPlots"]][["collection"]][["bstsMainContainer_bstsErrorPlots_bstsResidualPlot"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
     jaspTools::expect_equal_plots(testPlot, paste0("residual-plot-",i))
@@ -241,7 +260,7 @@ for (i in 1:6){
     jaspTools::expect_equal_plots(testPlot, paste0("forecast-error-plot-",i))
   })
   test_that("Control chart plots match", {
-    skip_on_os(c("mac","linux"))
+    skip_if(!windowsDraws, "Alternate native bsts draw stream")
     plotName <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsControlPlots"]][["collection"]][["bstsMainContainer_bstsControlPlots_bstsControlPlotThreshold"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
     jaspTools::expect_equal_plots(testPlot, paste0("threshold-plot-",i))
@@ -253,7 +272,7 @@ for (i in 1:6){
 }
 
 test_that("Prediction plot matches", {
-  skip_on_os(c("mac","linux"))
+  skip_if(!windowsDraws, "Alternate native bsts draw stream")
   options <- jaspTools::analysisOptions("bayesianStateSpace")
   options$dependent <- "contNormal"
   options$samples <- 10
@@ -275,12 +294,13 @@ test_that("Prediction plot matches", {
 
 
 
-#### tests on mac/linux ####
+#### Original macOS/Linux draw stream ####
 
   test_that("Model Summary table results match (AR - manual)", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
     options <- jaspTools::analysisOptions("bayesianStateSpace")
     options$dependent <- "contNormal"
+    options$localLevelComponent <- FALSE
     options$autoregressiveComponent <- TRUE
     options$samples <- 10
 
@@ -297,9 +317,10 @@ test_that("Prediction plot matches", {
   })
 
   test_that("Model Summary table results match (AR - automatic)", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
     options <- jaspTools::analysisOptions("bayesianStateSpace")
     options$dependent <- "contNormal"
+    options$localLevelComponent <- FALSE
     options$autoregressiveComponent <- TRUE
     options$lagSelectionMethod <- "auto"
     options$maxLags <- 4
@@ -319,7 +340,7 @@ test_that("Prediction plot matches", {
 
 
   test_that("Model Summary table results match (local level)", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
     options <- jaspTools::analysisOptions("bayesianStateSpace")
     options$dependent <- "contNormal"
     options$localLevelComponent <- TRUE
@@ -330,7 +351,7 @@ test_that("Prediction plot matches", {
       options$time <- dateTimeVarNames[i]
       results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
       snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
-      if (Sys.info()[["sysname"]] == "Linux") {
+      if (Sys.info()[["sysname"]] != "Darwin") {
         jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-level-summary-", tolower(dateTimeVarNames[i])))
       } else {
         table <- snapshotTable[["data"]]
@@ -344,9 +365,10 @@ test_that("Prediction plot matches", {
 
 
   test_that("Model Summary table results match (local linear trend)", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
     options <- jaspTools::analysisOptions("bayesianStateSpace")
     options$dependent <- "contNormal"
+    options$localLevelComponent <- FALSE
     options$localLinearTrendComponent <- TRUE
     options$samples <- 10
 
@@ -363,10 +385,11 @@ test_that("Prediction plot matches", {
   })
 
   test_that("Model Summary table results match (semi-local linear trend)", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
     options <- jaspTools::analysisOptions("bayesianStateSpace")
     options$dependent <- "contNormal"
-    options$localLevelComponent <- TRUE
+    options$localLevelComponent <- FALSE
+    options$semiLocalLinearTrendComponent <- TRUE
     options$samples <- 10
 
     set.seed(1)
@@ -374,12 +397,12 @@ test_that("Prediction plot matches", {
       options$time <- dateTimeVarNames[i]
       results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
       snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
-      if (Sys.info()[["sysname"]] == "Linux") {
+      if (Sys.info()[["sysname"]] != "Darwin") {
         jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-semi-local-linear-trend-summary-", tolower(dateTimeVarNames[i])))
       } else {
         table <- snapshotTable[["data"]]
         jaspTools::expect_equal_tables(table,
-                                       list(-0.0762491443534843, 1.09400650414813, 0.519902709350384, 1.09802344438273
+                                       list(-0.0630820095985976, 1.16035825854475, 0.462875990485562, 1.09128601021732
                                        ))
       }
     }
@@ -387,7 +410,7 @@ test_that("Prediction plot matches", {
   })
 
   test_that("Model Summary table results match (seasonal)", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
     options <- jaspTools::analysisOptions("bayesianStateSpace")
     options$dependent <- "contNormal"
     options$localLevelComponent <- TRUE
@@ -406,7 +429,7 @@ test_that("Prediction plot matches", {
       options$time <- dateTimeVarNames[i]
       results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
       snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
-      if (Sys.info()[["sysname"]] == "Linux") {
+      if (Sys.info()[["sysname"]] != "Darwin") {
         jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-seasonal-summary-", tolower(dateTimeVarNames[i])))
       } else {
         table <- snapshotTable[["data"]]
@@ -432,14 +455,14 @@ test_that("Prediction plot matches", {
 
 
   test_that("Model Summary table results match (local level - covariates)", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
 
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
 
       snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
-      if (Sys.info()[["sysname"]] == "Linux") {
+      if (Sys.info()[["sysname"]] != "Darwin") {
         jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-level-covariates-summary-", tolower(dateTimeVarNames[i])))
       } else {
         table <- snapshotTable[["data"]]
@@ -452,12 +475,12 @@ test_that("Prediction plot matches", {
   })
 
   test_that("Posterior Summary of Coefficients table results match (local level - covariates)", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
       snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsCoefficientSummaryTable"]]
-      if (Sys.info()[["sysname"]] == "Linux") {
+      if (Sys.info()[["sysname"]] != "Darwin") {
         jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-level-covariates-coefficients-", tolower(dateTimeVarNames[i])))
       } else {
         table <- snapshotTable[["data"]]
@@ -487,14 +510,14 @@ test_that("Prediction plot matches", {
 
 
   test_that("Model Summary table results match (local level - fixedFactors)", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
 
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
 
       snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
-      if (Sys.info()[["sysname"]] == "Linux") {
+      if (Sys.info()[["sysname"]] != "Darwin") {
         jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-level-fixed-factors-summary-", tolower(dateTimeVarNames[i])))
       } else {
         table <- snapshotTable[["data"]]
@@ -507,12 +530,12 @@ test_that("Prediction plot matches", {
   })
 
   test_that("Posterior Summary of Coefficients table results match (local level - fixedFactors)", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
       snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsCoefficientSummaryTable"]]
-      if (Sys.info()[["sysname"]] == "Linux") {
+      if (Sys.info()[["sysname"]] != "Darwin") {
         jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-level-fixed-factors-coefficients-", tolower(dateTimeVarNames[i])))
       } else {
         table <- snapshotTable[["data"]]
@@ -541,7 +564,7 @@ test_that("Prediction plot matches", {
     results <- jaspTools::runAnalysis("bayesianStateSpace", "bstsTest.csv", options)
 
     test_that("State plots matches", {
-      skip_on_os("windows")
+      skip_if(windowsDraws, "Alternate native bsts draw stream")
       plotName <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsStatePlots"]][["collection"]][["bstsMainContainer_bstsStatePlots_bstsComponentStatePlot"]][["data"]]
       testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
       jaspTools::expect_equal_plots(testPlot, paste0("component-states-unix-",i))
@@ -551,7 +574,7 @@ test_that("Prediction plot matches", {
       jaspTools::expect_equal_plots(testPlot, paste0("aggregated-state-unix-",i))
     })
     test_that("Residual Plots match", {
-      skip_on_os("windows")
+      skip_if(windowsDraws, "Alternate native bsts draw stream")
       plotName <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsErrorPlots"]][["collection"]][["bstsMainContainer_bstsErrorPlots_bstsResidualPlot"]][["data"]]
       testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
       jaspTools::expect_equal_plots(testPlot, paste0("residual-plot-unix-",i))
@@ -561,7 +584,7 @@ test_that("Prediction plot matches", {
       jaspTools::expect_equal_plots(testPlot, paste0("forecast-error-plot-unix-",i))
     })
     test_that("Control chart plots match", {
-      skip_on_os("windows")
+      skip_if(windowsDraws, "Alternate native bsts draw stream")
       plotName <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsControlPlots"]][["collection"]][["bstsMainContainer_bstsControlPlots_bstsControlPlotThreshold"]][["data"]]
       testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
       jaspTools::expect_equal_plots(testPlot, paste0("threshold-plot-unix-",i))
@@ -573,7 +596,7 @@ test_that("Prediction plot matches", {
   }
 
   test_that("Prediction plot matches", {
-    skip_on_os("windows")
+    skip_if(windowsDraws, "Alternate native bsts draw stream")
     options <- jaspTools::analysisOptions("bayesianStateSpace")
     options$dependent <- "contNormal"
     options$samples <- 10

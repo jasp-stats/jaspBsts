@@ -2,10 +2,10 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "R2": -0.07624914435348429,
-      "predSd": 1.0940065041481302,
-      "relGof": 0.5199027093503839,
-      "resSd": 1.0980234443827273
+      "R2": -0.0630820095985976,
+      "predSd": 1.16035825854475,
+      "relGof": 0.462875990485562,
+      "resSd": 1.09128601021732
     }
   ],
   "footnotes": [
@@ -14,7 +14,7 @@
       "myOrder": 0,
       "rows": null,
       "symbol": "<em>Note.<\/em>",
-      "text": "1 MCMC draws out of 10 are discarded as burn in.\nThe local level component has been selected (by default). If you wish to adjust the model, you can do so under 'Model Components'."
+      "text": "1 MCMC draws out of 10 are discarded as burn in."
     }
   ],
   "name": "bstsMainContainer_bstsModelSummaryTable",
