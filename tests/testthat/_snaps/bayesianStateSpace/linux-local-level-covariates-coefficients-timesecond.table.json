@@ -1,0 +1,93 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "BFinc": "∞",
+      "coef": "contcor1",
+      "lowerCri": 0.043746081843498916,
+      "mean": 0.2757903417785634,
+      "postIncP": 1,
+      "priorIncP": 1,
+      "sd": 0.1420095182303047,
+      "upperCri": 0.43494637519119284
+    },
+    {
+      "BFinc": "∞",
+      "coef": "contcor2",
+      "lowerCri": -0.3219321032416814,
+      "mean": -0.17363504688045467,
+      "postIncP": 1,
+      "priorIncP": 1,
+      "sd": 0.10599602775702724,
+      "upperCri": -0.031009925761743516
+    },
+    {
+      "BFinc": 0,
+      "coef": "(Intercept)",
+      "lowerCri": 0,
+      "mean": 0,
+      "postIncP": 0,
+      "priorIncP": 1,
+      "sd": 0,
+      "upperCri": 0
+    }
+  ],
+  "footnotes": [],
+  "name": "bstsMainContainer_bstsCoefficientSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coef",
+        "title": "Coefficients",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "priorIncP",
+        "title": "P(incl)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postIncP",
+        "title": "P(incl|data)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "BFinc",
+        "title": "BF<sub>inclusion<\/sub>",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCri",
+        "overTitle": "95% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCri",
+        "overTitle": "95% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Posterior Summary of Coefficients"
+}

@@ -1,0 +1,93 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "BFinc": "∞",
+      "coef": "contcor1",
+      "lowerCri": 0.0710805371191776,
+      "mean": 0.31463754417267586,
+      "postIncP": 1,
+      "priorIncP": 1,
+      "sd": "",
+      "upperCri": 0.37514807190037713
+    },
+    {
+      "BFinc": "∞",
+      "coef": "contcor2",
+      "lowerCri": -0.28751172310293666,
+      "mean": -0.11088682615349006,
+      "postIncP": 1,
+      "priorIncP": 1,
+      "sd": "",
+      "upperCri": 0.04213515826592551
+    },
+    {
+      "BFinc": 0,
+      "coef": "(Intercept)",
+      "lowerCri": 0,
+      "mean": 0,
+      "postIncP": 0,
+      "priorIncP": 1,
+      "sd": "",
+      "upperCri": 0
+    }
+  ],
+  "footnotes": [],
+  "name": "bstsMainContainer_bstsCoefficientSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coef",
+        "title": "Coefficients",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "priorIncP",
+        "title": "P(incl)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postIncP",
+        "title": "P(incl|data)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "BFinc",
+        "title": "BF<sub>inclusion<\/sub>",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCri",
+        "overTitle": "95% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCri",
+        "overTitle": "95% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Posterior Summary of Coefficients"
+}
