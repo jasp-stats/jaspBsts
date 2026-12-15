@@ -2,7 +2,7 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "BFinc": "∞",
+      "BFinc": "",
       "coef": "contcor1",
       "lowerCri": 0.0710805371191776,
       "mean": 0.31463754417267586,
@@ -12,7 +12,7 @@
       "upperCri": 0.37514807190037713
     },
     {
-      "BFinc": "∞",
+      "BFinc": "",
       "coef": "contcor2",
       "lowerCri": -0.28751172310293666,
       "mean": -0.11088682615349006,
@@ -22,7 +22,7 @@
       "upperCri": 0.04213515826592551
     },
     {
-      "BFinc": 0,
+      "BFinc": "",
       "coef": "(Intercept)",
       "lowerCri": 0,
       "mean": 0,

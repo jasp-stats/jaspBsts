@@ -2,7 +2,7 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "BFinc": "∞",
+      "BFinc": "",
       "coef": "facGenderm",
       "lowerCri": 0.25323118739613487,
       "mean": 0.6094427178591075,
@@ -12,7 +12,7 @@
       "upperCri": 0.6388747119910563
     },
     {
-      "BFinc": "∞",
+      "BFinc": "",
       "coef": "facExperimexperimental",
       "lowerCri": -0.22208070990035308,
       "mean": 0.039965790569166534,
@@ -22,7 +22,7 @@
       "upperCri": 0.27169775623302767
     },
     {
-      "BFinc": 0,
+      "BFinc": "",
       "coef": "(Intercept)",
       "lowerCri": 0,
       "mean": 0,
