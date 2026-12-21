@@ -2,122 +2,134 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspBsts 0.95.0\n"
 "POT-Creation-Date: 2025-06-21 03:05\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-22 21:57+0000\n"
+"Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/jaspbsts-r/"
+"et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Unknown value provided for modelType, possible values: `alternative`, `null`"
 msgstr ""
+"modelType jaoks anti tundmatu väärtus, võimalikud väärtused: `alternative`, "
+"`null`"
 
 msgid "Model Summary"
-msgstr ""
+msgstr "Mudeli kokkuvõte"
 
 msgid "Residual SD"
-msgstr ""
+msgstr "Jääkide SD"
 
 msgid "Prediction SD"
-msgstr ""
+msgstr "Prognoosi SD"
 
 msgid "R%s"
-msgstr ""
+msgstr "R%s"
 
 msgid "Harvey's goodness of fit"
-msgstr ""
+msgstr "Harvey sobivusnäitaja"
 
 msgid "Only %1$s draws were sampled out of the desired %2$s. Additionally, %3$s MCMC draws out of %1$s are discarded as burn in."
 msgstr ""
+"Soovitud %2$s väljavõttest võeti ainult %1$s. Lisaks jäetakse %1$s MCMC-"
+"väljavõttest %3$s sissetöötamisena kõrvale."
 
 msgid "%1$d MCMC draws out of %2$d are discarded as burn in."
-msgstr ""
+msgstr "%2$d MCMC-väljavõttest %1$d jäetakse sissetöötamisena kõrvale."
 
 msgid "The local level component has been selected (by default). If you wish to adjust the model, you can do so under 'Model Components'."
 msgstr ""
+"Valitud on lokaalse taseme komponent (vaikimisi). Kui soovite mudelit "
+"kohandada, saate seda teha jaotises 'Mudeli komponendid'."
 
 msgid "Posterior Summary of Coefficients"
-msgstr ""
+msgstr "Kordajate järeljaotuse kokkuvõte"
 
 msgid "%s%% Credible Interval"
-msgstr ""
+msgstr "%s%% usutavusvahemik"
 
 msgid "Coefficients"
-msgstr ""
+msgstr "Kordajad"
 
 msgid "P(incl)"
-msgstr ""
+msgstr "P(incl)"
 
 msgid "P(incl|data)"
-msgstr ""
+msgstr "P(incl|andmed)"
 
 msgid "BF<sub>inclusion</sub>"
-msgstr ""
+msgstr "BF<sub>inclusion</sub>"
 
 msgid "Mean"
-msgstr ""
+msgstr "Keskmine"
 
 msgid "SD"
-msgstr ""
+msgstr "SD"
 
 msgid "Mean<sub>inclusion</sub>"
-msgstr ""
+msgstr "Keskmine<sub>inclusion</sub>"
 
 msgid "SD<sub>inclusion</sub>"
-msgstr ""
+msgstr "SD<sub>inclusion</sub>"
 
 msgid "Lower"
-msgstr ""
+msgstr "Alumine"
 
 msgid "Upper"
-msgstr ""
+msgstr "Ülemine"
 
 msgid "State Plots"
-msgstr ""
+msgstr "Olekugraafikud"
 
 msgid "Aggregated State"
-msgstr ""
+msgstr "Koondolek"
 
 msgid "Time"
-msgstr ""
+msgstr "Aeg"
 
 msgid "Distribution"
-msgstr ""
+msgstr "Jaotus"
 
 msgid "Component States"
-msgstr ""
+msgstr "Komponentide olekud"
 
 msgid "Prediction plot"
-msgstr ""
+msgstr "Prognoosigraafik"
 
 msgid "Control Plots"
-msgstr ""
+msgstr "Kontrollgraafikud"
 
 msgid "Threshold Plot"
-msgstr ""
+msgstr "Lävendigraafik"
 
 msgid "First date where %1$.3f*sigma is exceeded by %2$.1f%% state credible interval: %3$s"
 msgstr ""
+"Esimene kuupäev, mil oleku %2$.1f%% usutavusvahemik ületab väärtuse "
+"%1$.3f*sigma: %3$s"
 
 msgid "First time point where %1$.3f*sigma is exceeded by %2$.1f%% state credible interval: %3$s"
 msgstr ""
+"Esimene ajahetk, mil oleku %2$.1f%% usutavusvahemik ületab väärtuse "
+"%1$.3f*sigma: %3$s"
 
 msgid "Threshold never reached"
-msgstr ""
+msgstr "Lävendit ei saavutatud"
 
 msgid "Probability Plot"
-msgstr ""
+msgstr "Tõenäosusgraafik"
 
 msgid "Probability"
-msgstr ""
+msgstr "Tõenäosus"
 
 msgid "Error Plots"
-msgstr ""
+msgstr "Veagraafikud"
 
 msgid "Residual Plot"
-msgstr ""
+msgstr "Jääkide graafik"
 
 msgid "Forecast Error Plot"
-msgstr ""
+msgstr "Prognoosivea graafik"
