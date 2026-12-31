@@ -16,6 +16,9 @@
 
 # jaspBsts (development version)
 
+## Fixed
+* Make the custom seasonality name placeholder translatable.
+
 
 
 ---
