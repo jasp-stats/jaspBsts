@@ -197,7 +197,7 @@ Form
 				{
 					name: "name"
 					fieldWidth: 80 * preferencesModel.uiScale
-					placeholderText: "Yearly"
+					placeholderText: qsTr("Yearly")
 				}
 
 				IntegerField
