@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspBsts 0.96.3.2\n"
 "POT-Creation-Date: 2027-01-02 02:46\n"
-"PO-Revision-Date: 2027-01-02 11:22+0000\n"
+"PO-Revision-Date: 2027-01-02 11:23+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspbsts-r/"
@@ -15,49 +15,53 @@ msgstr ""
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Unknown value provided for modelType, possible values: `alternative`, `null`"
-msgstr ""
+msgstr "Okänt värde för modelType. Möjliga värden: `alternative`, `null`"
 
 msgid "Model Summary"
-msgstr ""
+msgstr "Modellsammanfattning"
 
 msgid "Residual SD"
-msgstr ""
+msgstr "Residualstandardavvikelse"
 
 msgid "Prediction SD"
-msgstr ""
+msgstr "Standardavvikelse för prediktion"
 
 msgid "R%s"
-msgstr ""
+msgstr "R%s"
 
 msgid "Harvey's goodness of fit"
-msgstr ""
+msgstr "Harveys anpassningsmått"
 
 msgid "Only %1$s draws were sampled out of the desired %2$s. Additionally, %3$s MCMC draws out of %1$s are discarded as burn in."
 msgstr ""
+"Antal genomförda MCMC-iterationer: %1$s av önskade %2$s. Antal som kasseras "
+"som inbränning: %3$s av totalt %1$s."
 
 msgid "%1$d MCMC draws out of %2$d are discarded as burn in."
-msgstr ""
+msgstr "Antal MCMC-iterationer som kasseras som inbränning: %1$d av %2$d."
 
 msgid "The local level component has been selected (by default). If you wish to adjust the model, you can do so under 'Model Components'."
 msgstr ""
+"Komponenten för lokal nivå är vald (som standard). Du kan justera modellen "
+"under ”Modellkomponenter”."
 
 msgid "Posterior Summary of Coefficients"
-msgstr ""
+msgstr "Posteriorsammanfattning av koefficienter"
 
 msgid "%s%% Credible Interval"
-msgstr ""
+msgstr "%s %% kredibilitetsintervall"
 
 msgid "Coefficients"
-msgstr ""
+msgstr "Koefficienter"
 
 msgid "P(incl)"
-msgstr ""
+msgstr "P(inklusion)"
 
 msgid "P(incl|data)"
-msgstr ""
+msgstr "P(inklusion|data)"
 
 msgid "BF<sub>inclusion</sub>"
-msgstr ""
+msgstr "Posteriorodds<sub>inklusion</sub>"
 
 msgid "Mean"
 msgstr "Medelvärde"
@@ -66,10 +70,10 @@ msgid "SD"
 msgstr "Standardavvikelse"
 
 msgid "Mean<sub>inclusion</sub>"
-msgstr ""
+msgstr "Medelvärde<sub>vid inklusion</sub>"
 
 msgid "SD<sub>inclusion</sub>"
-msgstr ""
+msgstr "Standardavvikelse<sub>vid inklusion</sub>"
 
 msgid "Lower"
 msgstr "Nedre"
@@ -78,49 +82,53 @@ msgid "Upper"
 msgstr "Övre"
 
 msgid "State Plots"
-msgstr ""
+msgstr "Tillståndsdiagram"
 
 msgid "Aggregated State"
-msgstr ""
+msgstr "Sammanlagt tillstånd"
 
 msgid "Time"
-msgstr ""
+msgstr "Tid"
 
 msgid "Distribution"
-msgstr ""
+msgstr "Värde"
 
 msgid "Component States"
-msgstr ""
+msgstr "Komponenttillstånd"
 
 msgid "Prediction plot"
-msgstr ""
+msgstr "Prognosdiagram"
 
 msgid "Control Plots"
-msgstr ""
+msgstr "Styrdiagram"
 
 msgid "Threshold Plot"
-msgstr ""
+msgstr "Gränsvärdesdiagram"
 
 msgid "First date where %1$.3f*sigma is exceeded by %2$.1f%% state credible interval: %3$s"
 msgstr ""
+"Första datum då tillståndets %2$.1f %% kredibilitetsintervall ligger helt "
+"över kontrollperiodens medelnivå + %1$.3f×σ: %3$s"
 
 msgid "First time point where %1$.3f*sigma is exceeded by %2$.1f%% state credible interval: %3$s"
 msgstr ""
+"Första tidpunkt då tillståndets %2$.1f %% kredibilitetsintervall ligger helt "
+"över kontrollperiodens medelnivå + %1$.3f×σ: %3$s"
 
 msgid "Threshold never reached"
-msgstr ""
+msgstr "Gränsvärdet nåddes aldrig"
 
 msgid "Probability Plot"
-msgstr ""
+msgstr "Sannolikhetsdiagram"
 
 msgid "Probability"
 msgstr "Sannolikhet"
 
 msgid "Error Plots"
-msgstr ""
+msgstr "Feldiagram"
 
 msgid "Residual Plot"
-msgstr ""
+msgstr "Residualdiagram"
 
 msgid "Forecast Error Plot"
-msgstr ""
+msgstr "Prognosfelsdiagram"
